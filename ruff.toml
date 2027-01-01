@@ -1,0 +1,18 @@
+# Only the recurring bug classes are linted (CHORE-services-stability step 1).
+target-version = "py312"
+
+[lint]
+select = [
+    "T201",    # print()
+    "S113",    # HTTP request without a timeout
+    "TID251",  # banned API: os.getenv / os.environ
+]
+
+[lint.flake8-tidy-imports.banned-api]
+"os.getenv".msg = "Read configuration through pydantic-settings (`settings.*`)."
+"os.environ".msg = "Read configuration through pydantic-settings (`settings.*`)."
+
+[lint.per-file-ignores]
+# Command-line tools and tests print and set environment variables on purpose.
+"scripts/**" = ["T201", "TID251"]
+"tests/**" = ["T201", "TID251"]
