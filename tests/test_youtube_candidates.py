@@ -862,6 +862,19 @@ def test_a_member_without_standing_is_403_and_spends_no_quota(monkeypatch):
         _teardown(app)
 
 
+def test_a_song_the_server_queued_gives_no_standing(monkeypatch):
+    """FEAT-playback-autoplay: backend's write applies the same predicate."""
+    stub = StubYouTube(["v"], {"v": _video("v", title="X", channel="ch", duration="PT5M00S")})
+    monkeypatch.setattr("app.services.youtube_candidate_service.youtube", stub)
+    client, app, session = _client(_row(), standing=False)
+    try:
+        client.get(f"/api/music/search/youtube-candidates?track_id={TRACK_ID}")
+        standing = str(session.execute.call_args_list[1].args[0])
+        assert "review_bucket_items.autoplay_reason IS NULL" in standing
+    finally:
+        _teardown(app)
+
+
 def test_a_member_with_standing_still_gets_candidates(monkeypatch):
     """Control for the test above: the gate must not reject everyone."""
     stub = StubYouTube(["v"], {"v": _video("v", title="X", channel="ch", duration="PT5M00S")})

@@ -10,4 +10,4 @@ greenlet>=3.0
 boto3
 cachetools>=5.3
 python-jose[cryptography]>=3.3
-myblog-shared-db @ git+https://github.com/hyuntohoon/myblog_shared_db.git@8319a564562365fc7d449357e93a7ab5c530b2f2
+myblog-shared-db @ git+https://github.com/hyuntohoon/myblog_shared_db.git@6dc82ec82641cfd0767f1e63fa02d1b125ff84fe

@@ -7,7 +7,7 @@
 # The target and the freeze are both pinned, so this file does not depend on
 # the machine or the day that produced it: a macOS arm64 laptop and the
 # x86_64 CI runner produce byte-identical output.
-# requirements.txt sha256: 8d2f7283907dcdc2c7f9a68a6b24b7de65a93db843c28da009c266d7f1df2002
+# requirements.txt sha256: 992e1cff2ef6cba0ea81381184fc3f41b137022ff8906aceaaf1dc7ea3a848fd
 # To regenerate (or to take newer releases, after moving EXCLUDE_NEWER):
 #
 #    ./scripts/compile_requirements.sh
@@ -64,7 +64,7 @@ jmespath==1.1.0
     #   botocore
 mangum==0.22.0
     # via -r requirements.txt
-myblog-shared-db @ git+https://github.com/hyuntohoon/myblog_shared_db.git@8319a564562365fc7d449357e93a7ab5c530b2f2
+myblog-shared-db @ git+https://github.com/hyuntohoon/myblog_shared_db.git@6dc82ec82641cfd0767f1e63fa02d1b125ff84fe
     # via -r requirements.txt
 psycopg==3.1.18
     # via -r requirements.txt
