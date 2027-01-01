@@ -223,6 +223,8 @@ def search_youtube_candidates(
             .where(
                 ReviewBucketItem.track_id == track_uuid,
                 ReviewBucket.user_id == sub,
+                # FEAT-playback-autoplay: a row the server queued is not the member's own.
+                ReviewBucketItem.autoplay_reason.is_(None),
             )
             .limit(1)
         ).first()
